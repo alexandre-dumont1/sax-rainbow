@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 .train.duo .ribs{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.train.duo #rib2{display:block}.train.duo .nextp{display:none}
 .rib{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:0}
-.lane{display:block;position:absolute;top:4px;right:8px;z-index:3;font:800 13px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px}
+.lane{display:block;position:absolute;top:2px;right:6px;z-index:3;font:800 14px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 10px}
 .train.duo .ph span{display:none}
 #duoBtn[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b2a41}
 .track{position:absolute;top:0;bottom:0;left:0;will-change:transform}
@@ -153,6 +153,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tempo button{background:none;border:0;color:var(--ink);cursor:pointer;font:800 24px Karla,sans-serif;min-width:46px}
 .tempo #tVal{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;border-inline:2px solid var(--brass);background:var(--brass2);line-height:1.05}
 .tempo #tVal b{font-size:20px}.tempo #tVal small{font-size:11px;font-weight:700;color:var(--soft)}
+.snd{display:flex;gap:8px;flex-wrap:wrap}.snd button{min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:800 16px Karla,sans-serif;cursor:pointer}
+.snd button::before{content:"🔇 "}.snd button[aria-pressed=true]{border-color:var(--brass);background:var(--brass2);color:var(--ink)}.snd button[aria-pressed=true]::before{content:"🔊 "}
+.lane{cursor:pointer;pointer-events:auto}
 .tpop{background:var(--card);border:2px solid var(--brass);border-radius:14px;padding:12px;display:grid;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:31;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .tpop[hidden]{display:none}.tpop .chips{justify-self:start;flex-wrap:wrap}
 .trow{display:flex;align-items:center;gap:10px;font-weight:800}.trow input{flex:1;accent-color:var(--brass);height:32px}
@@ -192,7 +195,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <div class="band" style="padding-bottom:0">
-  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 22h20 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
+  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 22h30 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
   <h1>Over the Rainbow au sax alto, sans lire la partition</h1>
   <p class="sub">Chaque note du morceau est dessinée sous forme de doigté. Trois étapes, dans l'ordre.</p>
 </div>
@@ -250,7 +253,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div><dt>Coup de langue</dt><dd>Pour rejouer la même note, dis « tu » dans le bec sans arrêter de souffler.</dd></div>
       <div><dt>Aigu</dt><dd>La même note, mais plus haute : on ajoute le pouce gauche sur la clé d'octave.</dd></div>
     </dl>
-    <p class="small" style="margin-top:14px">Version : 8 déc. · 22h20. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
+    <p class="small" style="margin-top:14px">Version : 8 déc. · 22h30. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
   </section>
 </div>
 
@@ -302,13 +305,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     </div>
     <div class="drawer" id="drawer" style="margin-top:10px">
       <div>
-        <label class="sw" style="cursor:default"><span><b>Ce que l'appli joue</b>
-          <select id="mode" style="margin-top:6px;width:100%">
-            <option value="mine">Ma partie (pour l'apprendre à l'oreille)</option>
-            <option value="acc">L'autre sax seulement (je joue ma partie avec)</option>
-            <option value="both">Les deux sax (le duo complet)</option>
-            <option value="none">Aucun son (juste le défilement)</option>
-          </select></span></label>
+        <div class="sw" style="cursor:default;display:block"><b>Ma partie</b>
+          <div class="chips" role="group" aria-label="Ma partie" style="margin-top:6px;width:max-content"><button id="mp1">Sax 1</button><button id="mp2">Sax 2</button></div></div>
+        <div class="sw" style="cursor:default;display:block"><b>Sax que l'appli fait entendre</b>
+          <div class="snd" style="margin-top:6px"><button id="snd1" aria-pressed="true">Sax 1</button><button id="snd2" aria-pressed="false">Sax 2</button></div>
+          <small>Coupe ta partie pour la jouer toi-même par-dessus l'autre sax. Coupe les deux pour n'avoir que le défilement.</small></div>
         <label class="sw" style="cursor:default"><span><b>Son du saxophone</b>
           <select id="sound" style="margin-top:6px;width:100%">
             <option value="mk">Sax réaliste (enregistré)</option>
@@ -329,7 +330,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div>
         <label class="sw"><input type="checkbox" id="mic"><span><b>Vérifier mes notes au micro</b><small>Chaque note devient verte si elle est juste, rouge sinon. Mets des écouteurs pour que le micro n'entende que toi.</small></span></label>
         <div class="msg" id="micMsg"></div>
-        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 22h20</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
+        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 22h30</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
       </div>
     </div>
   </div>
@@ -466,6 +467,10 @@ const TL=v=>v<50?'Très lent':v<61?'Lent':v<74?'Normal':'Rapide';
 function setBpm(v){v=Math.max(30,Math.min(120,Math.round(v)));bpm=v;store.set('bpm',v);
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bpm===v));
   $('tNum').textContent=v;$('tLbl').textContent=TL(v);$('tRange').value=v;$('tR').textContent=v}
+let snd={1:store.get('snd1',part===1),2:store.get('snd2',part===2)};
+function syncSnd(){[1,2].forEach(n=>$('snd'+n).setAttribute('aria-pressed',snd[n]));$('mp1').setAttribute('aria-pressed',part===1);$('mp2').setAttribute('aria-pressed',part===2);
+  const o=part===1?2:1;$('lane1').textContent=`${snd[part]?'🔊':'🔇'} Sax ${part} · ta partie`;$('lane2').textContent=`${snd[o]?'🔊':'🔇'} Sax ${o}`}
+function toggleSnd(n){snd[n]=!snd[n];store.set('snd'+n,snd[n]);syncSnd();if(playing){const e=seq[stepIdx];if(e){startM=e.m;fillMSel()}lap=0;start()}}
 let tTimer=null;
 function tempoChanged(){if(!playing)return;clearTimeout(tTimer);tTimer=setTimeout(()=>{const e=seq[stepIdx];if(e){startM=e.m;fillMSel()}lap=0;start()},350)}
 $('tDown').onclick=()=>{setBpm(bpm-(bpm>70?5:3));tempoChanged()};
@@ -490,9 +495,9 @@ async function start(){
   if(!(BUF[sound]&&Object.keys(BUF[sound].set).length)&&sound!=='syn'){$('bPlay').textContent='Chargement…';await loadSet(sound)}
   stop(true);playing=true;setPlayLabel();$('end').classList.remove('show');
   if(lap===0){stepIdx=0;stats={};document.querySelectorAll('.rc.ok,.rc.ko').forEach(e=>e.classList.remove('ok','ko'))}
-  const[a,b]=range(),spb=60/bpm,ci=$('countin').checked&&lap===0?4:0,t0=ctx.currentTime+.15,mode=$('mode').value;
+  const[a,b]=range(),spb=60/bpm,ci=$('countin').checked&&lap===0?4:0,t0=ctx.currentTime+.15;
   const mine=events(part,a,b),other=events(part===1?2:1,a,b);seq=mine.ev;
-  const vs=mode==='mine'?[[mine.ev,.16]]:mode==='acc'?[[other.ev,.16]]:mode==='both'?[[mine.ev,.15],[other.ev,.08]]:[];
+  const o=part===1?2:1,both=snd[part]&&snd[o],vs=[];if(snd[part])vs.push([mine.ev,both?.13:.16]);if(snd[o])vs.push([other.ev,both?.11:.16]);
   const base=t0+ci*spb;
   vs.forEach(([ev,v])=>ev.forEach(e=>{if(e.n!=='R'&&!e.silent)tone(e.n,base+e.t*spb,e.b*spb,v)}));
   for(let i=0;i<ci;i++){click(t0+i*spb,i===0);timers.push(setTimeout(()=>{counting=i+1;showBig()},(t0-ctx.currentTime+i*spb)*1000))}
@@ -550,7 +555,7 @@ function buildRibbon(){
   $('big').classList.toggle('duo',duo);$('big').classList.toggle('score',showScore);$('viewSel').value=(duo?'duo':'solo')+(showScore?'-score':'');
   const other=part===1?2:1;
   $('rib2').style.order=part===2?-1:1;$('rib').style.order=0;
-  $('lane1').textContent=`Sax ${part} · ta partie`;$('lane2').textContent=`Sax ${other}`;
+  syncSnd();
   vis=seq.map((e,i)=>({...e,i})).filter(e=>!e.silent);
   const W=$('rib').clientWidth;PX=Math.max(150,Math.min(210,W/3));
   let x=0;vis.forEach(e=>{e.x=x;e.w=wOf(e.b);x+=e.w});
@@ -620,6 +625,9 @@ $('bClose').onclick=()=>{stop();keepAwake(false);$('big').classList.remove('show
 addEventListener('resize',()=>{if(isBig()){buildRibbon();showBig()}});
 const stepBy=d=>{if(playing)return;const vi=Math.max(0,Math.min(vis.length-1,visAt(stepIdx)+d));stepIdx=vis[vi]?vis[vi].i:0;const e=vis[vi];if(e&&e.n!=='R')hear(e.n);showBig()};
 $('bStart').onclick=()=>{$('end').classList.remove('show');if(startM){startM=null;fillMSel();buildRibbon()}if(playing){lap=0;start()}else{stepIdx=0;showBig();const e=vis[0];if(e&&e.n!=='R')hear(e.n)}};
+$('snd1').onclick=()=>toggleSnd(1);$('snd2').onclick=()=>toggleSnd(2);
+$('mp1').onclick=()=>{setPart(1);syncSnd()};$('mp2').onclick=()=>{setPart(2);syncSnd()};
+$('lane1').onclick=e=>{e.stopPropagation();toggleSnd(part)};$('lane2').onclick=e=>{e.stopPropagation();toggleSnd(part===1?2:1)};
 $('viewSel').onchange=()=>setView($('viewSel').value);
 $('mSel').onchange=()=>startFrom(+$('mSel').value);
 $('track').addEventListener('click',e=>{const l=e.target.closest('[data-m]');if(l)startFrom(+l.dataset.m)});
@@ -667,8 +675,8 @@ $('mic').onchange=async()=>{
     if(!navigator.mediaDevices?.getUserMedia)throw 0;
     const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     ac();an=ctx.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);ctx.createMediaStreamSource(s).connect(an);
-    micOn=true;msg.classList.remove('show');if($('mode').value==='mine'){$('mode').value='acc'}micLoop();
-    msg.innerHTML='Micro activé. J’ai réglé l’appli pour qu’elle joue seulement l’autre sax : le micro t’entend mieux.';msg.classList.add('show');
+    micOn=true;msg.classList.remove('show');if(snd[part]){snd[part]=false;store.set('snd'+part,false);snd[part===1?2:1]=true;store.set('snd'+(part===1?2:1),true);syncSnd()}micLoop();
+    msg.innerHTML='Micro activé. J’ai coupé le son de ta partie et laissé l’autre sax : le micro t’entend mieux.';msg.classList.add('show');
   }catch(e){
     $('mic').checked=false;
     msg.innerHTML=(window.self!==window.top)
