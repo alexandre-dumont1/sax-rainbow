@@ -89,8 +89,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .dots{display:flex;gap:8px;align-items:center}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--brass)}.dots i.on{background:var(--brass)}
 .fb{font-weight:800;font-size:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .fb.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.fb.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+.ribs.compact .rc .bt{display:none}
 .ribs{display:grid;gap:8px;min-height:0;grid-template-rows:minmax(0,1fr)}
 #rib2{display:none}
+.train.duo{grid-template-rows:auto minmax(420px,1fr) auto auto}
 .train.duo .ribs{grid-template-rows:minmax(200px,1fr) minmax(200px,1fr)}.train.duo #rib2{display:block}.train.duo .nextp{display:none}
 .rib{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:0}
 .lane{display:none;position:absolute;top:4px;right:8px;z-index:3;font:800 13px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px}
@@ -160,7 +162,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <div class="band" style="padding-bottom:0">
-  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 20h55 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
+  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 21h05 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
   <h1>Over the Rainbow au sax alto, sans lire la partition</h1>
   <p class="sub">Chaque note du morceau est dessinée sous forme de doigté. Trois étapes, dans l'ordre.</p>
 </div>
@@ -218,7 +220,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div><dt>Coup de langue</dt><dd>Pour rejouer la même note, dis « tu » dans le bec sans arrêter de souffler.</dd></div>
       <div><dt>Aigu</dt><dd>La même note, mais plus haute : on ajoute le pouce gauche sur la clé d'octave.</dd></div>
     </dl>
-    <p class="small" style="margin-top:14px">Version : 8 déc. · 20h55. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
+    <p class="small" style="margin-top:14px">Version : 8 déc. · 21h05. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
   </section>
 </div>
 
@@ -286,7 +288,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div>
         <label class="sw"><input type="checkbox" id="mic"><span><b>Vérifier mes notes au micro</b><small>Chaque note devient verte si elle est juste, rouge sinon. Mets des écouteurs pour que le micro n'entende que toi.</small></span></label>
         <div class="msg" id="micMsg"></div>
-        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 20h55</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
+        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 21h05</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
       </div>
     </div>
   </div>
@@ -480,12 +482,17 @@ function buildRibbon(){
   vis=seq.map((e,i)=>({...e,i})).filter(e=>!e.silent);
   const W=$('rib').clientWidth;PX=Math.max(150,Math.min(210,W/3));
   let x=0;vis.forEach(e=>{e.x=x;e.w=wOf(e.b);x+=e.w});
-  const RH=$('rib').clientHeight||300;
-  const dh=Math.round(Math.max(56,Math.min(RH-30-12-78,190,(PX/2-14)*176/70)));$('ribs').style.setProperty('--dh',dh+'px');
+  sizeDh();
   $('track').innerHTML=laneHtml(vis,BR[part],a,'data-v');$('ph').style.left=headX()+'px';
   if(duo){vis2=events(other,a,b).ev.map((e,i)=>({...e,i})).filter(e=>!e.silent);vis2.forEach(e=>{e.x=e.t*PX;e.w=wOf(e.b)});
     $('track2').innerHTML=laneHtml(vis2,BR[other],a,'data-w');$('ph2').style.left=headX()+'px'}else{vis2=[];$('track2').innerHTML=''}
 }
+function sizeDh(){
+  const RH=Math.min($('rib').clientHeight||300,duo?($('rib2').clientHeight||300):9999);
+  const compact=RH<300;$('ribs').classList.toggle('compact',compact);
+  const dh=Math.round(Math.max(36,Math.min(RH-(compact?116:142),190,(PX/2-14)*176/70)));$('ribs').style.setProperty('--dh',dh+'px');
+}
+try{new ResizeObserver(()=>{if(isBig())sizeDh()}).observe($('rib'))}catch(e){}
 function lane2(beat,pin){
   if(!duo)return;let k=-1;vis2.forEach((e,j)=>{if(e.t<=beat+1e-6)k=j});
   const cards=$('track2').children;let j=0;
