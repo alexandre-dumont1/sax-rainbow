@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .glossary div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .glossary dt{font-weight:800}.glossary dd{margin:2px 0 0;color:var(--soft);font-size:15px}
 /* ---------- mode entraînement ---------- */
-.train{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;z-index:20;background:var(--bg);display:none;grid-template-rows:auto auto minmax(220px,1fr) auto auto;gap:8px;padding:10px max(3vw,10px)}
+.train{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;z-index:20;background:var(--bg);display:none;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:8px;height:100vh;height:100dvh;padding:10px max(3vw,10px)}
 .train.show{display:grid}
 .top{display:flex;gap:10px;align-items:center}
 .top .ttl{flex:1 1 auto;min-width:0}
@@ -100,8 +100,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .fb{font-weight:800;font-size:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .fb.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.fb.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
 .ribs.compact .rc .bt{display:none}
+.train>.top{grid-row:1}.train>.scoreband{grid-row:2}.train>.ribs{grid-row:3}.train>.nextp{grid-row:4}.train>.ctlwrap{grid-row:5}
 .scoreband{display:none;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;height:112px}
-.train.score .scoreband{display:block}.train.duo.score .scoreband{height:150px}
+.train.score .scoreband{display:block}.train.duo.score .scoreband{height:128px}.train.score .nextp{display:none}
 .strip{position:absolute;top:0;bottom:0;left:0;will-change:transform}.strip.step{transition:transform .35s ease}
 .strip img{position:absolute;top:0;height:100%;width:auto;display:block}
 .shl{position:absolute;z-index:2;mix-blend-mode:multiply;top:0;bottom:0;background:rgba(217,165,33,.22);border-left:2px solid var(--brass);border-right:2px solid var(--brass);transition:left .15s,width .15s}
@@ -111,8 +112,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #viewSel{max-width:40vw;padding:0 8px;font-size:14px;appearance:auto}
 .ribs{display:grid;gap:8px;min-height:0;grid-template-rows:minmax(0,1fr)}
 #rib2{display:none}
-.train.duo{grid-template-rows:auto auto minmax(400px,1fr) auto auto}
-.train.duo .ribs{grid-template-rows:minmax(200px,1fr) minmax(200px,1fr)}.train.duo #rib2{display:block}.train.duo .nextp{display:none}
+
+.train.duo .ribs{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.train.duo #rib2{display:block}.train.duo .nextp{display:none}
 .rib{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:0}
 .lane{display:block;position:absolute;top:4px;right:8px;z-index:3;font:800 13px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px}
 .train.duo .ph span{display:none}
@@ -148,7 +149,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .chg .add{background:#1b2a41;color:#fff}.chg .lift{background:var(--card);border:2px dashed var(--ko)}.chg .same{background:var(--card)}
 .ctrl{display:grid;gap:10px;max-width:640px;margin:0 auto;width:100%}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.opts .chips button{min-height:48px;font-size:15px;padding:0 11px}
+.tempo{display:flex;align-items:stretch;border:2px solid var(--brass);border-radius:14px;overflow:hidden;min-height:52px}
+.tempo button{background:none;border:0;color:var(--ink);cursor:pointer;font:800 24px Karla,sans-serif;min-width:46px}
+.tempo #tVal{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;border-inline:2px solid var(--brass);background:var(--brass2);line-height:1.05}
+.tempo #tVal b{font-size:20px}.tempo #tVal small{font-size:11px;font-weight:700;color:var(--soft)}
+.tpop{background:var(--card);border:2px solid var(--brass);border-radius:14px;padding:12px;display:grid;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:31;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.tpop[hidden]{display:none}.tpop .chips{justify-self:start;flex-wrap:wrap}
+.trow{display:flex;align-items:center;gap:10px;font-weight:800}.trow input{flex:1;accent-color:var(--brass);height:32px}
 .transport{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
 .transport .btn.big{min-height:64px;font-size:20px;padding:0 8px;width:100%;white-space:nowrap}
 .ctrl select{font:700 16px Karla,sans-serif;min-height:48px;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
@@ -157,7 +164,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .chips button{background:none;border:0;color:var(--ink);font:800 15px Karla,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--brass);color:#1b2a41}
 .drawer{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 26px}
-.drawer.show{display:grid}
+.drawer.show{display:grid;position:fixed;left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));max-height:58vh;overflow-y:auto;z-index:30;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .sw{display:flex;gap:12px;align-items:flex-start;padding:6px 0;cursor:pointer}
 .sw input{width:22px;height:22px;accent-color:var(--brass);flex:none;margin-top:2px}
 .sw b{display:block}.sw small{color:var(--soft);font-size:14px}
@@ -185,7 +192,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <div class="band" style="padding-bottom:0">
-  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 22h05 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
+  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 22h20 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
   <h1>Over the Rainbow au sax alto, sans lire la partition</h1>
   <p class="sub">Chaque note du morceau est dessinée sous forme de doigté. Trois étapes, dans l'ordre.</p>
 </div>
@@ -243,7 +250,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div><dt>Coup de langue</dt><dd>Pour rejouer la même note, dis « tu » dans le bec sans arrêter de souffler.</dd></div>
       <div><dt>Aigu</dt><dd>La même note, mais plus haute : on ajoute le pouce gauche sur la clé d'octave.</dd></div>
     </dl>
-    <p class="small" style="margin-top:14px">Version : 8 déc. · 22h05. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
+    <p class="small" style="margin-top:14px">Version : 8 déc. · 22h20. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
   </section>
 </div>
 
@@ -268,7 +275,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
   </div>
   <div class="nextp" id="nextp"></div>
-  <div>
+  <div class="ctlwrap">
     <div class="ctrl">
       <div class="opts"><select id="sec" aria-label="Passage à travailler">
         <option value="1-32">Tout (1‑32)</option>
@@ -278,9 +285,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <option value="25-32">Fin (25‑32)</option>
         <option value="custom">Autre passage…</option>
       </select>
-      <div class="chips" role="group" aria-label="Vitesse">
-        <button data-bpm="45">Très lent</button><button data-bpm="55">Lent</button><button data-bpm="67">Normal</button>
-      </div></div><div class="transport">
+      <div class="tempo" role="group" aria-label="Tempo">
+        <button id="tDown" aria-label="Plus lent">−</button>
+        <button id="tVal" aria-label="Choisir le tempo"><b id="tNum">55</b><small id="tLbl">Lent</small></button>
+        <button id="tUp" aria-label="Plus rapide">+</button>
+      </div></div>
+      <div class="tpop" id="tPop" hidden>
+        <div class="chips" role="group" aria-label="Vitesse"><button data-bpm="45">Très lent</button><button data-bpm="55">Lent</button><button data-bpm="67">Normal</button><button data-bpm="80">Rapide</button></div>
+        <label class="trow">Tempo exact <input type="range" id="tRange" min="30" max="120" step="1"> <b id="tR">55</b></label>
+        <p class="small" style="margin:0">Le tempo = nombre de temps par minute. 60 = un temps par seconde. La partition est écrite à 67.</p>
+      </div><div class="transport">
       <button class="ib" id="bStart" aria-label="Revenir au début du passage">⏮<small>Début</small></button><button class="ib" id="bPrev" aria-label="Note précédente">◀<small>Préc.</small></button>
       <button class="btn big" id="bPlay">▶ Jouer</button>
       <button class="ib" id="bNext" aria-label="Note suivante">▶<small>Suiv.</small></button>
@@ -315,7 +329,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div>
         <label class="sw"><input type="checkbox" id="mic"><span><b>Vérifier mes notes au micro</b><small>Chaque note devient verte si elle est juste, rouge sinon. Mets des écouteurs pour que le micro n'entende que toi.</small></span></label>
         <div class="msg" id="micMsg"></div>
-        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 22h05</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
+        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 22h20</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
       </div>
     </div>
   </div>
@@ -448,14 +462,24 @@ $('printBtn').onclick=()=>{const m=$('printMsg');
   try{window.print()}catch(e){}};
 
 /* ---------- vitesse, passage, réglages ---------- */
-function setBpm(v){bpm=v;store.set('bpm',v);document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bpm===nearest()))}
+const TL=v=>v<50?'Très lent':v<61?'Lent':v<74?'Normal':'Rapide';
+function setBpm(v){v=Math.max(30,Math.min(120,Math.round(v)));bpm=v;store.set('bpm',v);
+  document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bpm===v));
+  $('tNum').textContent=v;$('tLbl').textContent=TL(v);$('tRange').value=v;$('tR').textContent=v}
+let tTimer=null;
+function tempoChanged(){if(!playing)return;clearTimeout(tTimer);tTimer=setTimeout(()=>{const e=seq[stepIdx];if(e){startM=e.m;fillMSel()}lap=0;start()},350)}
+$('tDown').onclick=()=>{setBpm(bpm-(bpm>70?5:3));tempoChanged()};
+$('tUp').onclick=()=>{setBpm(bpm+(bpm>=70?5:3));tempoChanged()};
+$('tVal').onclick=()=>{$('tPop').hidden=!$('tPop').hidden;openDrawer(false)};
+$('ribs').addEventListener('pointerdown',()=>{$('tPop').hidden=true;openDrawer(false)});
+$('tRange').oninput=()=>{setBpm(+$('tRange').value);tempoChanged()};
 const nearest=()=>[45,55,67].reduce((a,c)=>Math.abs(c-bpm)<Math.abs(a-bpm)?c:a);
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{setBpm(+b.dataset.bpm);if(playing){lap=0;start()}});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{setBpm(+b.dataset.bpm);tempoChanged()});
 setBpm(bpm);
 $('sec').onchange=()=>{startM=null;setTimeout(fillMSel);$('customRange').style.display=$('sec').value==='custom'?'block':'none';if($('sec').value==='custom')openDrawer(true);stop();stepIdx=0;buildRibbon();showBig()};
 ['from','to'].forEach(id=>$(id).addEventListener('change',()=>{stop();stepIdx=0;buildRibbon();showBig()}));
 function openDrawer(v){$('drawer').classList.toggle('show',v);$('setBtn').setAttribute('aria-expanded',v)}
-$('setBtn').onclick=()=>openDrawer(!$('drawer').classList.contains('show'));
+$('setBtn').onclick=()=>{$('tPop').hidden=true;openDrawer(!$('drawer').classList.contains('show'))};
 
 /* ---------- lecture ---------- */
 function events(p,a,b){let t=0,ev=[];for(let i=a-1;i<b;i++)parse(P[p][i]).forEach((x,j)=>{ev.push({t,...x,m:i+1});t+=x.b});
