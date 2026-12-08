@@ -81,9 +81,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .glossary div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .glossary dt{font-weight:800}.glossary dd{margin:2px 0 0;color:var(--soft);font-size:15px}
 /* ---------- mode entraînement ---------- */
-.train{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;z-index:20;background:var(--bg);display:none;grid-template-rows:auto minmax(240px,1fr) auto auto;gap:10px;padding:12px max(3vw,12px)}
+.train{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;z-index:20;background:var(--bg);display:none;grid-template-rows:auto minmax(240px,1fr) auto auto;gap:8px;padding:10px max(3vw,10px)}
 .train.show{display:grid}
-.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.top{display:flex;gap:10px;align-items:center}
+.top .ttl{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;min-width:52px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 22px/1 Karla,sans-serif;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px}
+.ib small{font-size:11px;font-weight:700;color:var(--soft)}
+.ib:disabled{opacity:.35}
+.tg{flex:none;min-height:44px;border-radius:999px;border:2px solid var(--brass);background:none;color:var(--ink);font:800 15px Karla,sans-serif;padding:0 14px;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--brass);color:#1b2a41}
+.top .dots i{width:14px;height:14px}
 .top .ttl{font:800 18px Karla,sans-serif}
 .top .ttl span{color:var(--soft);font-weight:700}
 .dots{display:flex;gap:8px;align-items:center}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--brass)}.dots i.on{background:var(--brass)}
@@ -95,12 +102,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .train.duo{grid-template-rows:auto minmax(420px,1fr) auto auto}
 .train.duo .ribs{grid-template-rows:minmax(200px,1fr) minmax(200px,1fr)}.train.duo #rib2{display:block}.train.duo .nextp{display:none}
 .rib{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:0}
-.lane{display:none;position:absolute;top:4px;right:8px;z-index:3;font:800 13px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px}
-.train.duo .lane{display:block}
+.lane{display:block;position:absolute;top:4px;right:8px;z-index:3;font:800 13px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px}
+.train.duo .ph span{display:none}
 #duoBtn[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b2a41}
 .track{position:absolute;top:0;bottom:0;left:0;will-change:transform}
 .track.step{transition:transform .35s ease}
-.rc{position:absolute;top:30px;bottom:12px;padding:0 2px}
+.rc{position:absolute;top:24px;bottom:8px;padding:0 2px}
 .rc .in{height:100%;border-radius:12px;background:var(--bg);border:2px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;padding-left:6px;justify-content:center;gap:4px;overflow:hidden;transition:opacity .2s,background .15s}
 .rc svg{height:var(--dh,140px);width:auto;max-width:none;flex:none}
 .rc .nm{font-weight:800;font-size:17px;white-space:nowrap;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:clip}
@@ -113,22 +120,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .rc.rest .in{background:transparent;border-style:dashed}
 .rc.ok .in{border-color:var(--ok)}.rc.ko .in{border-color:var(--ko)}
 .bl{position:absolute;top:0;bottom:0;border-left:2px solid var(--line)}
-.bl span{position:absolute;top:5px;left:6px;font:700 13px Karla,sans-serif;color:var(--soft);white-space:nowrap}
+.bl span{position:absolute;top:3px;left:6px;font:700 13px Karla,sans-serif;color:var(--soft);white-space:nowrap}
 .br{position:absolute;top:4px;margin-left:-30px;font:800 13px Karla,sans-serif;color:#2a7fb8;white-space:nowrap}
 .ph{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ko);z-index:2;border-radius:2px}
-.ph span{position:absolute;top:4px;left:8px;font:800 13px Karla,sans-serif;color:var(--ko);white-space:nowrap;background:var(--card);padding:0 4px;border-radius:4px}
+.ph span{position:absolute;top:2px;left:8px;font:800 13px Karla,sans-serif;color:var(--ko);white-space:nowrap;background:var(--card);padding:0 4px;border-radius:4px}
 .countov{position:absolute;bottom:14px;left:14px;display:none;font:800 clamp(56px,10vw,110px)/1 Fraunces,serif;color:var(--brass);z-index:3}
 .countov.show{display:block}
-.nextp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;background:var(--brass2);border-radius:16px;padding:10px 18px;height:150px;overflow:hidden}
-.nextp svg{height:min(17vh,120px);width:auto}
-.nextp h3{margin:0;font:800 clamp(20px,3vw,26px)/1.15 Fraunces,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.when{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 8px;max-width:420px}
+.nextp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--brass2);border-radius:16px;padding:8px 14px;height:118px;overflow:hidden}
+.nextp svg{height:100px;width:auto}
+.nextp h3{margin:0;font:800 clamp(19px,3vw,24px)/1.15 Fraunces,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.when{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:5px 0 6px;max-width:420px}
 .when b{display:block;height:100%;background:var(--brass);width:0}
 .chg{display:grid;gap:5px;margin:0;padding:0;list-style:none}
 .chg li{font-weight:800;font-size:15px;line-height:1.25;padding:3px 10px;border-radius:10px;justify-self:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chg .add{background:#1b2a41;color:#fff}.chg .lift{background:var(--card);border:2px dashed var(--ko)}.chg .same{background:var(--card)}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
-.ctrl select{font:700 16px Karla,sans-serif;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
+.ctrl{display:grid;gap:10px;max-width:640px;margin:0 auto;width:100%}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.opts .chips button{min-height:48px;font-size:15px;padding:0 11px}
+.transport{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.transport .btn.big{min-height:64px;font-size:20px;padding:0 8px;width:100%;white-space:nowrap}
+.ctrl select{font:700 16px Karla,sans-serif;min-height:48px;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;max-width:100%}
 .grp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
 .chips{display:flex;border:2px solid var(--brass);border-radius:999px;overflow:hidden}
 .chips button{background:none;border:0;color:var(--ink);font:800 15px Karla,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
@@ -149,7 +160,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .end .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.parts{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.how>svg{justify-self:center;width:200px}
-  .nextp{grid-template-columns:minmax(0,1fr)}.nextp>svg{display:none}.chips button{padding:0 10px;font-size:14px}.dict{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .nextp>svg{height:92px}.chips button{padding:0 10px;font-size:14px}.dict{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.track.step{transition:none}}
 @media print{
   .noprint,.train,.msg,.cta,.parts,.how,.glossary{display:none!important}
@@ -162,7 +173,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <div class="band" style="padding-bottom:0">
-  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 21h05 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
+  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 21h20 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
   <h1>Over the Rainbow au sax alto, sans lire la partition</h1>
   <p class="sub">Chaque note du morceau est dessinée sous forme de doigté. Trois étapes, dans l'ordre.</p>
 </div>
@@ -220,17 +231,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div><dt>Coup de langue</dt><dd>Pour rejouer la même note, dis « tu » dans le bec sans arrêter de souffler.</dd></div>
       <div><dt>Aigu</dt><dd>La même note, mais plus haute : on ajoute le pouce gauche sur la clé d'octave.</dd></div>
     </dl>
-    <p class="small" style="margin-top:14px">Version : 8 déc. · 21h05. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
+    <p class="small" style="margin-top:14px">Version : 8 déc. · 21h20. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
   </section>
 </div>
 
 <!-- ======== MODE ENTRAÎNEMENT ======== -->
 <div class="train" id="big" role="dialog" aria-label="Entraînement">
   <div class="top">
-    <button class="btn ghost sm" id="bClose">← Retour</button>
+    <button class="ib" id="bClose" aria-label="Retour">←</button>
     <span class="ttl" id="bTitle">Sax 1 <span>· Mesure 1</span></span>
     <span class="dots" id="dots" title="Les temps de la mesure"><i></i><i></i><i></i><i></i></span>
-    <button class="btn ghost sm" id="duoBtn" aria-pressed="false">2 saxos</button>
+    <button class="tg" id="duoBtn" aria-pressed="false">2 saxos</button>
     <span class="fb" id="bFb" hidden></span>
   </div>
   <div class="ribs" id="ribs">
@@ -243,21 +254,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="nextp" id="nextp"></div>
   <div>
     <div class="ctrl">
-      <div class="grp"><select id="sec" aria-label="Passage à travailler">
+      <div class="opts"><select id="sec" aria-label="Passage à travailler">
         <option value="1-32">Tout le morceau</option>
-        <option value="1-8">Partie A · mesures 1 à 8</option>
-        <option value="9-16">Partie A1 · mesures 9 à 16</option>
-        <option value="17-24">Partie B · mesures 17 à 24</option>
-        <option value="25-32">Fin · mesures 25 à 32</option>
+        <option value="1-8">A (1‑8)</option>
+        <option value="9-16">A1 (9‑16)</option>
+        <option value="17-24">B (17‑24)</option>
+        <option value="25-32">Fin (25‑32)</option>
         <option value="custom">Autre passage…</option>
       </select>
       <div class="chips" role="group" aria-label="Vitesse">
         <button data-bpm="45">Très lent</button><button data-bpm="55">Lent</button><button data-bpm="67">Normal</button>
-      </div></div><div class="grp">
-      <button class="btn ghost sm" id="bStart" title="Revenir au début du passage">⏮ Début</button><button class="btn ghost sm" id="bPrev" title="Note précédente">◀</button>
+      </div></div><div class="transport">
+      <button class="ib" id="bStart" aria-label="Revenir au début du passage">⏮<small>Début</small></button><button class="ib" id="bPrev" aria-label="Note précédente">◀<small>Préc.</small></button>
       <button class="btn big" id="bPlay">▶ Jouer</button>
-      <button class="btn ghost sm" id="bNext" title="Note suivante">▶</button>
-      <button class="btn ghost sm" id="setBtn" aria-expanded="false">⚙ Réglages</button></div>
+      <button class="ib" id="bNext" aria-label="Note suivante">▶<small>Suiv.</small></button>
+      <button class="ib" id="setBtn" aria-expanded="false" aria-label="Réglages">⚙<small>Réglages</small></button></div>
     </div>
     <div class="drawer" id="drawer" style="margin-top:10px">
       <div>
@@ -288,7 +299,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div>
         <label class="sw"><input type="checkbox" id="mic"><span><b>Vérifier mes notes au micro</b><small>Chaque note devient verte si elle est juste, rouge sinon. Mets des écouteurs pour que le micro n'entende que toi.</small></span></label>
         <div class="msg" id="micMsg"></div>
-        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 21h05</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
+        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 21h20</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
       </div>
     </div>
   </div>
@@ -490,7 +501,7 @@ function buildRibbon(){
 function sizeDh(){
   const RH=Math.min($('rib').clientHeight||300,duo?($('rib2').clientHeight||300):9999);
   const compact=RH<300;$('ribs').classList.toggle('compact',compact);
-  const dh=Math.round(Math.max(36,Math.min(RH-(compact?116:142),190,(PX/2-14)*176/70)));$('ribs').style.setProperty('--dh',dh+'px');
+  const dh=Math.round(Math.max(36,Math.min(RH-(compact?106:132),190,(PX/2-14)*176/70)));$('ribs').style.setProperty('--dh',dh+'px');
 }
 try{new ResizeObserver(()=>{if(isBig())sizeDh()}).observe($('rib'))}catch(e){}
 function lane2(beat,pin){
@@ -520,7 +531,7 @@ function showBig(){
   if(!isBig())return;
   const vi=visAt(stepIdx),e=vis[vi],nx=vis[vi+1],[a]=range();
   document.querySelectorAll('#track .rc').forEach((el,k)=>{el.classList.toggle('now',!counting&&k===vi);el.classList.toggle('past',!counting&&k<vi);el.classList.toggle('nxt',counting?k===0:k===vi+1)});
-  $('bTitle').innerHTML=`Sax ${part} <span>· Mesure ${e?e.m:a}</span>`;
+  $('bTitle').innerHTML=`Mesure ${e?e.m:a}`;
   $('countov').classList.toggle('show',!!counting);$('countov').textContent=counting||'';
   const ready=!playing&&stepIdx===0&&!counting;
   const tgt=(counting||ready)?vis[0]:nx,from=(counting||ready)?null:e;
