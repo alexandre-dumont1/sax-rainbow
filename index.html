@@ -89,7 +89,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .dots{display:flex;gap:8px;align-items:center}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--brass)}.dots i.on{background:var(--brass)}
 .fb{font-weight:800;font-size:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .fb.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.fb.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
-.rib{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:220px}
+.ribs{display:grid;gap:8px;min-height:0;grid-template-rows:minmax(0,1fr)}
+#rib2{display:none}
+.train.duo .ribs{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.train.duo #rib2{display:block}.train.duo .nextp{display:none}
+.rib{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:0}
+.lane{display:none;position:absolute;top:4px;right:8px;z-index:3;font:800 13px Karla,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px}
+.train.duo .lane{display:block}
+#duoBtn[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b2a41}
 .track{position:absolute;top:0;bottom:0;left:0;will-change:transform}
 .track.step{transition:transform .35s ease}
 .rc{position:absolute;top:30px;bottom:12px;padding:0 2px}
@@ -154,7 +160,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <div class="band" style="padding-bottom:0">
-  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 20h40 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
+  <p class="small" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Version 8 déc. · 20h50 <button class="btn ghost sm" style="min-height:32px;font-size:13px;padding:0 10px" onclick="document.getElementById('forceUpd').click()">↻ Mettre à jour</button></p>
   <h1>Over the Rainbow au sax alto, sans lire la partition</h1>
   <p class="sub">Chaque note du morceau est dessinée sous forme de doigté. Trois étapes, dans l'ordre.</p>
 </div>
@@ -212,7 +218,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div><dt>Coup de langue</dt><dd>Pour rejouer la même note, dis « tu » dans le bec sans arrêter de souffler.</dd></div>
       <div><dt>Aigu</dt><dd>La même note, mais plus haute : on ajoute le pouce gauche sur la clé d'octave.</dd></div>
     </dl>
-    <p class="small" style="margin-top:14px">Version : 8 déc. · 20h40. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
+    <p class="small" style="margin-top:14px">Version : 8 déc. · 20h50. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
   </section>
 </div>
 
@@ -222,11 +228,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button class="btn ghost sm" id="bClose">← Retour</button>
     <span class="ttl" id="bTitle">Sax 1 <span>· Mesure 1</span></span>
     <span class="dots" id="dots" title="Les temps de la mesure"><i></i><i></i><i></i><i></i></span>
+    <button class="btn ghost sm" id="duoBtn" aria-pressed="false">2 saxos</button>
     <span class="fb" id="bFb" hidden></span>
   </div>
-  <div class="rib" id="rib">
+  <div class="ribs" id="ribs">
+  <div class="rib" id="rib2"><span class="lane" id="lane2"></span><div class="track" id="track2"></div><div class="ph" id="ph2"></div></div>
+  <div class="rib" id="rib"><span class="lane" id="lane1"></span>
     <div class="track" id="track"></div><div class="ph" id="ph"><span>joue ici</span></div><div class="countov" id="countov"></div>
     <div class="end" id="end"><div><h3 id="endT">Bien joué !</h3><p id="endP" style="margin:0"></p><div class="acts"><button class="btn" id="again">↻ Rejouer</button><button class="btn ghost" id="nextSec">Passage suivant →</button></div></div></div>
+  </div>
   </div>
   <div class="nextp" id="nextp"></div>
   <div>
@@ -276,7 +286,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div>
         <label class="sw"><input type="checkbox" id="mic"><span><b>Vérifier mes notes au micro</b><small>Chaque note devient verte si elle est juste, rouge sinon. Mets des écouteurs pour que le micro n'entende que toi.</small></span></label>
         <div class="msg" id="micMsg"></div>
-        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 20h40</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
+        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 20h50</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
       </div>
     </div>
   </div>
@@ -428,7 +438,7 @@ async function start(){
   vs.forEach(([ev,v])=>ev.forEach(e=>{if(e.n!=='R'&&!e.silent)tone(e.n,base+e.t*spb,e.b*spb,v)}));
   for(let i=0;i<ci;i++){click(t0+i*spb,i===0);timers.push(setTimeout(()=>{counting=i+1;showBig()},(t0-ctx.currentTime+i*spb)*1000))}
   if($('metro').checked)for(let i=0;i<mine.len;i++)click(base+i*spb,i%4===0);
-  play0={base,spb,ci:ci||1};buildRibbon();$('track').classList.remove('step');showBig();
+  play0={base,spb,ci:ci||1};buildRibbon();$('track').classList.remove('step');$('track2').classList.remove('step');showBig();
   const off=(base-ctx.currentTime)*1000;
   mine.ev.forEach((e,idx)=>timers.push(setTimeout(()=>{finalize();cur={...e,i:idx,s:performance.now(),d:e.b*spb*1000};stepIdx=idx;counting=0;showBig()},off+e.t*spb*1000)));
   timers.push(setTimeout(()=>{finalize();cur=null;
@@ -437,7 +447,7 @@ async function start(){
   },off+mine.len*spb*1000+80));
 }
 function stop(keepLap){timers.forEach(clearTimeout);timers=[];nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes.length=0;
-  if(!keepLap){finalize();cur=null;lap=0;playing=false;counting=0;setPlayLabel();if(isBig()){$('track').classList.add('step');showBig()}}}
+  if(!keepLap){finalize();cur=null;lap=0;playing=false;counting=0;setPlayLabel();if(isBig()){$('track').classList.add('step');$('track2').classList.add('step');showBig()}}}
 function setPlayLabel(){$('bPlay').textContent=playing?'■ Stop':'▶ Jouer'}
 const toggle=()=>playing?stop():(lap=0,start());
 $('bPlay').onclick=toggle;
@@ -450,20 +460,37 @@ let vis=[],PX=160,anim=null;
 const isBig=()=>$('big').classList.contains('show');
 const headX=()=>Math.max(36,Math.round($('rib').clientWidth*.12));
 const wOf=b=>PX*b; // vitesse constante : la largeur suit exactement la durée
-function buildRibbon(){
-  const[a,b]=range();if(!playing)seq=events(part,a,b).ev;
-  vis=seq.map((e,i)=>({...e,i})).filter(e=>!e.silent);
-  const W=$('rib').clientWidth;PX=Math.max(150,Math.min(210,W/3));
-  let x=0;vis.forEach(e=>{e.x=x;e.w=wOf(e.b);x+=e.w});
-  const dh=Math.round(Math.min(innerHeight*.28,190,(PX/2-14)*176/70));$('track').style.setProperty('--dh',dh+'px');
-  const ms=new Set(),br=BR[part];let html='';
-  vis.forEach((e,k)=>{
+let duo=store.get('duo',false),vis2=[];
+function laneHtml(list,br,a,attr){
+  const ms=new Set();let html='';
+  list.forEach(e=>{
     if(!ms.has(e.m)){ms.add(e.m);html+=`<div class="bl" style="left:${e.x}px"><span>Mesure ${e.m}</span></div>`;
       if(br.includes(e.m-1)&&e.m-1>=a)html+=`<span class="br" style="left:${e.x}px">respire</span>`}
     const inner=e.n==='R'?`<div class="nm" style="color:var(--soft)">pause</div>`:`${svg(F[e.n])}<div class="nm">${NM[e.n]}</div>`;
-    const beats=e.b>=1?Array.from({length:Math.round(e.b*2)/2>=1?Math.floor(e.b):0},()=>'<i></i>').join('')+(e.b%1?'<i class="h"></i>':''):'<i class="h"></i>';
-    html+=`<div class="rc${e.n==='R'?' rest':''}" data-v="${e.i}" style="left:${e.x}px;width:${e.w}px"><div class="in"><div class="pin">${inner}<div class="bt">${bt(e.b)}</div><div class="beats">${beats}</div></div></div></div>`});
-  $('track').innerHTML=html;$('ph').style.left=headX()+'px';
+    const beats=e.b>=1?Array.from({length:Math.floor(e.b)},()=>'<i></i>').join('')+(e.b%1?'<i class="h"></i>':''):'<i class="h"></i>';
+    html+=`<div class="rc${e.n==='R'?' rest':''}" ${attr}="${e.i}" style="left:${e.x}px;width:${e.w}px"><div class="in"><div class="pin">${inner}<div class="bt">${bt(e.b)}</div><div class="beats">${beats}</div></div></div></div>`});
+  return html;
+}
+function buildRibbon(){
+  const[a,b]=range();if(!playing)seq=events(part,a,b).ev;
+  $('big').classList.toggle('duo',duo);$('duoBtn').setAttribute('aria-pressed',duo);
+  const other=part===1?2:1;
+  $('rib2').style.order=part===2?-1:1;$('rib').style.order=0;
+  $('lane1').textContent=`Sax ${part} · ta partie`;$('lane2').textContent=`Sax ${other}`;
+  vis=seq.map((e,i)=>({...e,i})).filter(e=>!e.silent);
+  const W=$('rib').clientWidth;PX=Math.max(150,Math.min(210,W/3));
+  let x=0;vis.forEach(e=>{e.x=x;e.w=wOf(e.b);x+=e.w});
+  const RH=$('rib').clientHeight||300;
+  const dh=Math.round(Math.max(56,Math.min(RH-30-12-78,190,(PX/2-14)*176/70)));$('ribs').style.setProperty('--dh',dh+'px');
+  $('track').innerHTML=laneHtml(vis,BR[part],a,'data-v');$('ph').style.left=headX()+'px';
+  if(duo){vis2=events(other,a,b).ev.map((e,i)=>({...e,i})).filter(e=>!e.silent);vis2.forEach(e=>{e.x=e.t*PX;e.w=wOf(e.b)});
+    $('track2').innerHTML=laneHtml(vis2,BR[other],a,'data-w');$('ph2').style.left=headX()+'px'}else{vis2=[];$('track2').innerHTML=''}
+}
+function lane2(beat,pin){
+  if(!duo)return;let k=-1;vis2.forEach((e,j)=>{if(e.t<=beat+1e-6)k=j});
+  const cards=$('track2').children;let j=0;
+  for(const el of cards){if(!el.classList.contains('rc'))continue;el.classList.toggle('now',!counting&&j===k);el.classList.toggle('past',!counting&&j<k);el.classList.toggle('nxt',counting?j===0:j===k+1);
+    const pn=el.querySelector('.pin');if(pin&&j===k&&!counting){const e=vis2[k],into=Math.max(0,beat*PX-e.x),room=Math.max(0,e.w-pn.offsetWidth-14);pn.style.transform=`translateX(${Math.min(into,room)}px)`}else pn.removeAttribute('style');j++}
 }
 const visAt=i=>{let r=0;vis.forEach((e,k)=>{if(e.i<=i)r=k});return r};
 function xAt(beat){
@@ -471,7 +498,7 @@ function xAt(beat){
   for(const e of vis){if(beat<e.t+e.b)return e.x+(beat-e.t)/e.b*e.w}
   const l=vis[vis.length-1];return l.x+l.w+(beat-l.t-l.b)*PX;
 }
-const place=beat=>$('track').style.transform=`translateX(${headX()-xAt(beat)}px)`;
+const place=beat=>{const t=`translateX(${headX()-xAt(beat)}px)`;$('track').style.transform=t;$('track2').style.transform=t};
 const KS={o:'pouce',1:'index G',2:'majeur G',3:'annulaire G',4:'index D',5:'majeur D',6:'annulaire D',eb:'petit doigt D'};
 function changes(a,b){
   const line=(c,t)=>`<li class="${c}">${t}</li>`;
@@ -485,7 +512,7 @@ function changes(a,b){
 function showBig(){
   if(!isBig())return;
   const vi=visAt(stepIdx),e=vis[vi],nx=vis[vi+1],[a]=range();
-  document.querySelectorAll('.rc').forEach((el,k)=>{el.classList.toggle('now',!counting&&k===vi);el.classList.toggle('past',!counting&&k<vi);el.classList.toggle('nxt',counting?k===0:k===vi+1)});
+  document.querySelectorAll('#track .rc').forEach((el,k)=>{el.classList.toggle('now',!counting&&k===vi);el.classList.toggle('past',!counting&&k<vi);el.classList.toggle('nxt',counting?k===0:k===vi+1)});
   $('bTitle').innerHTML=`Sax ${part} <span>· Mesure ${e?e.m:a}</span>`;
   $('countov').classList.toggle('show',!!counting);$('countov').textContent=counting||'';
   const ready=!playing&&stepIdx===0&&!counting;
@@ -493,13 +520,13 @@ function showBig(){
   const lbl=counting?'Prépare la première note':ready?'Première note':'Ensuite';
   $('nextp').innerHTML=(tgt&&tgt.n!=='R'?svg(F[tgt.n]):'<span></span>')+`<div><h3>${lbl} : ${tgt?(tgt.n==='R'?'pause':NM[tgt.n]):'fin'}</h3><div class="when"><b id="whenBar"></b></div><ul class="chg">${changes(from,tgt)}</ul></div>`;
   $('bPrev').disabled=$('bNext').disabled=playing;
-  if(!playing)place(e?e.t:0);
+  if(!playing){place(e?e.t:0);lane2(e?e.t:0,false)}
 }
 function tick(){
   if(!isBig()){anim=null;return}
-  if(playing&&play0&&ctx){const beat=(ctx.currentTime-play0.base)/play0.spb;place(beat);
-    {const ve=vis[visAt(stepIdx)];const rc=ve&&document.querySelector(`.rc[data-v="${ve.i}"] .pin`);
-     document.querySelectorAll('.rc .pin[style]').forEach(x=>{if(x!==rc)x.removeAttribute('style')});
+  if(playing&&play0&&ctx){const beat=(ctx.currentTime-play0.base)/play0.spb;place(beat);lane2(beat,true);
+    {const ve=vis[visAt(stepIdx)];const rc=ve&&document.querySelector(`#track .rc[data-v="${ve.i}"] .pin`);
+     document.querySelectorAll('#track .rc .pin[style]').forEach(x=>{if(x!==rc)x.removeAttribute('style')});
      if(rc&&!counting){const into=Math.max(0,xAt(beat)-ve.x),room=Math.max(0,ve.w-rc.offsetWidth-14);rc.style.transform=`translateX(${Math.min(into,room)}px)`}}
     const vi=visAt(stepIdx),e=vis[vi],nx=vis[vi+1],bar=$('whenBar');
     if(bar){let p=0;if(counting)p=Math.min(1,(beat+play0.ci)/play0.ci);else if(e&&nx)p=Math.min(1,Math.max(0,(beat-e.t)/(nx.t-e.t)));bar.style.width=(p*100)+'%'}
@@ -507,11 +534,12 @@ function tick(){
     for(let i=0;i<4;i++)dots[i].classList.toggle('on',beat>=0&&i<=cb)}
   anim=requestAnimationFrame(tick);
 }
-function openBig(){$('big').classList.add('show');keepAwake(true);document.body.style.overflow='hidden';stop();stepIdx=0;buildRibbon();$('track').classList.add('step');showBig();if(!anim)anim=requestAnimationFrame(tick)}
+function openBig(){$('big').classList.add('show');$('big').classList.toggle('duo',duo);keepAwake(true);document.body.style.overflow='hidden';stop();stepIdx=0;buildRibbon();$('track').classList.add('step');$('track2').classList.add('step');showBig();if(!anim)anim=requestAnimationFrame(tick)}
 $('bClose').onclick=()=>{stop();keepAwake(false);$('big').classList.remove('show');document.body.style.overflow=''};
 addEventListener('resize',()=>{if(isBig()){buildRibbon();showBig()}});
 const stepBy=d=>{if(playing)return;const vi=Math.max(0,Math.min(vis.length-1,visAt(stepIdx)+d));stepIdx=vis[vi]?vis[vi].i:0;const e=vis[vi];if(e&&e.n!=='R')hear(e.n);showBig()};
 $('bStart').onclick=()=>{$('end').classList.remove('show');if(playing){lap=0;start()}else{stepIdx=0;showBig();const e=vis[0];if(e&&e.n!=='R')hear(e.n)}};
+$('duoBtn').onclick=()=>{duo=!duo;store.set('duo',duo);$('big').classList.toggle('duo',duo);requestAnimationFrame(()=>{buildRibbon();if(playing&&play0){}showBig()})};
 $('bPrev').onclick=()=>stepBy(-1);$('bNext').onclick=()=>stepBy(1);
 addEventListener('keydown',e=>{if(!isBig()||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
   if(e.key==='ArrowRight')stepBy(1);else if(e.key==='ArrowLeft')stepBy(-1);else if(e.key==='Escape')$('bClose').click();else if(e.key==='Home')$('bStart').click();else if(e.key===' '){e.preventDefault();toggle()}});
@@ -540,7 +568,7 @@ function micLoop(){
   requestAnimationFrame(micLoop);
 }
 function finalize(){if(!cur||cur.n==='R'||!micOn)return;const st=stats[cur.i];const r=st&&st.n>=3&&st.ok/st.n>=.4?'ok':'ko';
-  const rc=document.querySelector(`.rc[data-v="${cur.i}"]`);if(rc){rc.classList.remove('ok','ko');rc.classList.add(r)}}
+  const rc=document.querySelector(`#track .rc[data-v="${cur.i}"]`);if(rc){rc.classList.remove('ok','ko');rc.classList.add(r)}}
 function score(){if(!micOn)return null;const tot=seq.filter(e=>e.n!=='R'&&!e.silent).length;const ok=Object.values(stats).filter(s=>s.n>=3&&s.ok/s.n>=.4).length;return{ok,tot}}
 function showEnd(sc){
   const[a,b]=range();
