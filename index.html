@@ -238,7 +238,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div class="chips" role="group" aria-label="Vitesse">
         <button data-bpm="45">Très lent</button><button data-bpm="55">Lent</button><button data-bpm="67">Normal</button>
       </div></div><div class="grp">
-      <button class="btn ghost sm" id="bPrev" title="Note précédente">◀</button>
+      <button class="btn ghost sm" id="bStart" title="Revenir au début du passage">⏮ Début</button><button class="btn ghost sm" id="bPrev" title="Note précédente">◀</button>
       <button class="btn big" id="bPlay">▶ Jouer</button>
       <button class="btn ghost sm" id="bNext" title="Note suivante">▶</button>
       <button class="btn ghost sm" id="setBtn" aria-expanded="false">⚙ Réglages</button></div>
@@ -492,9 +492,10 @@ function openBig(){$('big').classList.add('show');keepAwake(true);document.body.
 $('bClose').onclick=()=>{stop();keepAwake(false);$('big').classList.remove('show');document.body.style.overflow=''};
 addEventListener('resize',()=>{if(isBig()){buildRibbon();showBig()}});
 const stepBy=d=>{if(playing)return;const vi=Math.max(0,Math.min(vis.length-1,visAt(stepIdx)+d));stepIdx=vis[vi]?vis[vi].i:0;const e=vis[vi];if(e&&e.n!=='R')hear(e.n);showBig()};
+$('bStart').onclick=()=>{$('end').classList.remove('show');if(playing){lap=0;start()}else{stepIdx=0;showBig();const e=vis[0];if(e&&e.n!=='R')hear(e.n)}};
 $('bPrev').onclick=()=>stepBy(-1);$('bNext').onclick=()=>stepBy(1);
 addEventListener('keydown',e=>{if(!isBig()||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowRight')stepBy(1);else if(e.key==='ArrowLeft')stepBy(-1);else if(e.key==='Escape')$('bClose').click();else if(e.key===' '){e.preventDefault();toggle()}});
+  if(e.key==='ArrowRight')stepBy(1);else if(e.key==='ArrowLeft')stepBy(-1);else if(e.key==='Escape')$('bClose').click();else if(e.key==='Home')$('bStart').click();else if(e.key===' '){e.preventDefault();toggle()}});
 
 /* ---------- micro ---------- */
 let an=null,buf=null,micOn=false,heard=null;
