@@ -331,7 +331,13 @@ const range=()=>{const v=$('sec').value;if(v!=='custom'){const[a,b]=v.split('-')
 
 /* ---------- sons ---------- */
 let ctx=null;const nodes=[];const BUF={};let sound=store.get('sound','mk');
-function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx}
+function ac(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
+    try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}}
+  if(ctx.state!=='running')ctx.resume();return ctx}
+const unlock=()=>{try{ac();if(sound!=='syn')loadSet(sound)}catch(e){}};
+['touchend','pointerdown','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
 const b64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
 function loadSet(k){
   if(k==='syn')return Promise.resolve();
