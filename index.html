@@ -96,9 +96,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .rc .in{height:100%;border-radius:12px;background:var(--bg);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;transition:opacity .2s,background .15s}
 .rc svg{height:min(30vh,190px);width:auto;max-width:92%}
 .rc .nm{font-weight:800;font-size:clamp(15px,2vw,21px);white-space:nowrap;line-height:1.1}
-.rc .bt{font-size:12px;color:var(--soft);white-space:nowrap}
+.rc .bt{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
 .rc.past .in{opacity:.25}
 .rc.now .in{background:var(--hi);border-color:var(--brass);border-width:3px}
+.rc.nxt .in{border-color:var(--ink);border-style:dashed}
+.rc .beats{display:flex;gap:5px;justify-content:center}.rc .beats i{width:9px;height:9px;border-radius:50%;background:var(--brass)}.rc .beats i.h{width:5px;border-radius:5px 0 0 5px}
 .rc.rest .in{background:transparent;border-style:dashed}
 .rc.ok .in{border-color:var(--ok);border-width:3px}.rc.ko .in{border-color:var(--ko);border-width:3px}
 .bl{position:absolute;top:0;bottom:0;border-left:2px solid var(--line)}
@@ -444,20 +446,28 @@ const KN={o:'le pouce (aigu)',1:'l’index gauche',2:'le majeur gauche',3:'l’a
 let vis=[],PX=160,anim=null;
 const isBig=()=>$('big').classList.contains('show');
 const headX=()=>Math.round($('rib').clientWidth*.2);
+const wOf=b=>PX*(.6+.4*b); // une croche reste lisible : ½ temps = 0,8 case, 1 temps = 1 case, 2 temps = 1,4 case
 function buildRibbon(){
   const[a,b]=range();if(!playing)seq=events(part,a,b).ev;
   vis=seq.map((e,i)=>({...e,i})).filter(e=>!e.silent);
-  const W=$('rib').clientWidth;PX=Math.max(84,Math.min(200,W/5.5));
+  const W=$('rib').clientWidth;PX=Math.max(100,Math.min(190,W/4.2));
+  let x=0;vis.forEach(e=>{e.x=x;e.w=wOf(e.b);x+=e.w});
   const ms=new Set(),br=BR[part];let html='';
   vis.forEach((e,k)=>{
-    if(!ms.has(e.m)){ms.add(e.m);html+=`<div class="bl" style="left:${e.t*PX}px"><span>Mesure ${e.m}</span></div>`;
-      if(br.includes(e.m-1)&&e.m-1>=a)html+=`<span class="br" style="left:${e.t*PX}px">respire</span>`}
+    if(!ms.has(e.m)){ms.add(e.m);html+=`<div class="bl" style="left:${e.x}px"><span>Mesure ${e.m}</span></div>`;
+      if(br.includes(e.m-1)&&e.m-1>=a)html+=`<span class="br" style="left:${e.x}px">respire</span>`}
     const inner=e.n==='R'?`<div class="nm" style="color:var(--soft)">pause</div>`:`${svg(F[e.n])}<div class="nm">${NM[e.n]}</div>`;
-    html+=`<div class="rc${e.n==='R'?' rest':''}" data-v="${e.i}" style="left:${e.t*PX}px;width:${e.b*PX}px"><div class="in">${inner}<div class="bt">${bt(e.b)}</div></div></div>`});
+    const beats=e.b>=1?Array.from({length:Math.round(e.b*2)/2>=1?Math.floor(e.b):0},()=>'<i></i>').join('')+(e.b%1?'<i class="h"></i>':''):'<i class="h"></i>';
+    html+=`<div class="rc${e.n==='R'?' rest':''}" data-v="${e.i}" style="left:${e.x}px;width:${e.w}px"><div class="in">${inner}<div class="bt">${bt(e.b)}</div><div class="beats">${beats}</div></div></div>`});
   $('track').innerHTML=html;$('ph').style.left=headX()+'px';
 }
 const visAt=i=>{let r=0;vis.forEach((e,k)=>{if(e.i<=i)r=k});return r};
-const place=beat=>$('track').style.transform=`translateX(${headX()-beat*PX}px)`;
+function xAt(beat){
+  if(!vis.length||beat<=0)return beat*PX;
+  for(const e of vis){if(beat<e.t+e.b)return e.x+(beat-e.t)/e.b*e.w}
+  const l=vis[vis.length-1];return l.x+l.w+(beat-l.t-l.b)*PX;
+}
+const place=beat=>$('track').style.transform=`translateX(${headX()-xAt(beat)}px)`;
 function changes(a,b){
   if(!b)return '<li class="same">Fin du passage</li>';
   if(b.n==='R')return '<li class="same">Pause : respire !</li>';
@@ -469,7 +479,7 @@ function changes(a,b){
 function showBig(){
   if(!isBig())return;
   const vi=visAt(stepIdx),e=vis[vi],nx=vis[vi+1],[a]=range();
-  document.querySelectorAll('.rc').forEach((el,k)=>{el.classList.toggle('now',!counting&&k===vi);el.classList.toggle('past',!counting&&k<vi)});
+  document.querySelectorAll('.rc').forEach((el,k)=>{el.classList.toggle('now',!counting&&k===vi);el.classList.toggle('past',!counting&&k<vi);el.classList.toggle('nxt',counting?k===0:k===vi+1)});
   $('bTitle').innerHTML=`Sax ${part} <span>· Mesure ${e?e.m:a}</span>`;
   $('countov').classList.toggle('show',!!counting);$('countov').textContent=counting||'';
   const ready=!playing&&stepIdx===0&&!counting;
