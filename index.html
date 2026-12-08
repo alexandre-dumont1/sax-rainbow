@@ -266,6 +266,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       </div>
       <div>
         <label class="sw"><input type="checkbox" id="countin" checked><span><b>Compter 1‑2‑3‑4 avant</b><small>Pour avoir le temps de te préparer.</small></span></label>
+        <label class="sw"><input type="checkbox" id="awake" checked><span><b>Garder l'écran allumé</b><small>Le téléphone ne se met pas en veille pendant l'entraînement.</small></span></label>
         <label class="sw"><input type="checkbox" id="metro"><span><b>Clic à chaque temps</b><small>Un métronome, pour garder le rythme.</small></span></label>
       </div>
       <div>
@@ -487,8 +488,8 @@ function tick(){
     for(let i=0;i<4;i++)dots[i].classList.toggle('on',beat>=0&&i<=cb)}
   anim=requestAnimationFrame(tick);
 }
-function openBig(){$('big').classList.add('show');document.body.style.overflow='hidden';stop();stepIdx=0;buildRibbon();$('track').classList.add('step');showBig();if(!anim)anim=requestAnimationFrame(tick)}
-$('bClose').onclick=()=>{stop();$('big').classList.remove('show');document.body.style.overflow=''};
+function openBig(){$('big').classList.add('show');keepAwake(true);document.body.style.overflow='hidden';stop();stepIdx=0;buildRibbon();$('track').classList.add('step');showBig();if(!anim)anim=requestAnimationFrame(tick)}
+$('bClose').onclick=()=>{stop();keepAwake(false);$('big').classList.remove('show');document.body.style.overflow=''};
 addEventListener('resize',()=>{if(isBig()){buildRibbon();showBig()}});
 const stepBy=d=>{if(playing)return;const vi=Math.max(0,Math.min(vis.length-1,visAt(stepIdx)+d));stepIdx=vis[vi]?vis[vi].i:0;const e=vis[vi];if(e&&e.n!=='R')hear(e.n);showBig()};
 $('bPrev').onclick=()=>stepBy(-1);$('bNext').onclick=()=>stepBy(1);
@@ -547,6 +548,19 @@ $('mic').onchange=async()=>{
 };
 
 $('sound').value=sound;$('sound').onchange=async()=>{sound=$('sound').value;store.set('sound',sound);await hear(seq[0]&&seq[0].n!=='R'?seq[0].n:'C5')};
+
+/* ---------- écran allumé ---------- */
+let wl=null,nsv=null;
+async function keepAwake(on){
+  if(on&&$('awake').checked){
+    try{if('wakeLock' in navigator){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}return}}catch(e){}
+    try{if(!nsv){nsv=document.createElement('video');nsv.setAttribute('playsinline','');nsv.setAttribute('muted','');nsv.muted=true;nsv.loop=true;
+      nsv.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;bottom:0';
+      nsv.src='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAQgbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAA0p0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAIAAABAAAAAALCbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAACbW1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAi1zdGJsAAAAvXN0c2QAAAAAAAAAAQAAAK1hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAEAAQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAM2F2Y0MBZAAK/+EAGGdkAAqs2UQmwEQAAAMABAAAAwBQPEiWWAEABGjvvLD9+PgAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAAD3wAAA98AAAAGHN0dHMAAAAAAAAAAQAAABQAAAQAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAACoY3R0cwAAAAAAAAATAAAAAQAACAAAAAABAAAUAAAAAAEAAAgAAAAAAQAAAAAAAAABAAAEAAAAAAEAABQAAAAAAQAACAAAAAABAAAAAAAAAAEAAAQAAAAAAQAAFAAAAAABAAAIAAAAAAEAAAAAAAAAAQAABAAAAAABAAAUAAAAAAEAAAgAAAAAAQAAAAAAAAABAAAEAAAAAAEAABAAAAAAAgAABAAAAAAcc3RzYwAAAAAAAAABAAAAAQAAABQAAAABAAAAZHN0c3oAAAAAAAAAAAAAABQAAALlAAAADgAAAAwAAAAMAAAADAAAAA8AAAAOAAAADAAAAAwAAAAPAAAADgAAAAwAAAAMAAAADwAAAA4AAAAMAAAADAAAAA8AAAAOAAAADAAAABRzdGNvAAAAAAAAAAEAAARQAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAA+dtZGF0AAACuAYF//+03EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDMgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTIgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0xIGtleWludD0yNTAga2V5aW50X21pbj0xMCBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTEwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAACVliIQAFP/ifwXe/u+5OFuf/vejHVqMpuurk+LvW5LDqzokkZI5AAAACkGaJBiCf/6qV94AAAAIQZ5CQgj/Bb0AAAAIAZ5hRBD/B3wAAAAIAZ5jRBD/B30AAAALQZpoNExBP/6qV98AAAAKQZ6GRREsEf8FvQAAAAgBnqVEEP8HfQAAAAgBnqdEEP8HfAAAAAtBmqw0TEE//qpX3gAAAApBnspFFSwR/wW9AAAACAGe6UQQ/wd8AAAACAGe60QQ/wd8AAAAC0Ga8DRMQS/+qZ01AAAACkGfDkUVLBH/Bb0AAAAIAZ8tRBD/B30AAAAIAZ8vRBD/B3wAAAALQZszNExBD/6nj4gAAAAKQZ9RRRUsEP8HfQAAAAgBn3JEEP8HfA==';document.body.appendChild(nsv)}await nsv.play()}catch(e){}
+  }else{try{if(wl){await wl.release();wl=null}}catch(e){}if(nsv)nsv.pause()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isBig())keepAwake(true)});
+$('awake').onchange=()=>keepAwake(isBig());
 render();
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
