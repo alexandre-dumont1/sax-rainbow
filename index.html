@@ -93,16 +93,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .track{position:absolute;top:0;bottom:0;left:0;will-change:transform}
 .track.step{transition:transform .35s ease}
 .rc{position:absolute;top:30px;bottom:12px;padding:0 2px}
-.rc .in{height:100%;border-radius:12px;background:var(--bg);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;transition:opacity .2s,background .15s}
-.rc svg{height:min(30vh,190px);width:auto;max-width:86%}
-.rc .nm{font-weight:800;font-size:clamp(15px,2vw,21px);white-space:nowrap;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:clip}
+.rc .in{height:100%;border-radius:12px;background:var(--bg);border:2px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;padding-left:6px;justify-content:center;gap:4px;overflow:hidden;transition:opacity .2s,background .15s}
+.rc svg{height:var(--dh,140px);width:auto;max-width:none;flex:none}
+.rc .nm{font-weight:800;font-size:17px;white-space:nowrap;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:clip}
 .rc .bt{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
 .rc.past .in{opacity:.25}
-.rc.now .in{background:var(--hi);border-color:var(--brass);border-width:3px}
+.rc.now .in{background:var(--hi);border-color:var(--brass)}
 .rc.nxt .in{border-color:var(--ink);border-style:dashed}
-.rc .beats{display:flex;gap:5px;justify-content:center}.rc .beats i{width:9px;height:9px;border-radius:50%;background:var(--brass)}.rc .beats i.h{width:5px;border-radius:5px 0 0 5px}
+.rc .beats{display:flex;gap:5px;justify-content:flex-start}.rc .beats i{width:9px;height:9px;border-radius:50%;background:var(--brass)}.rc .beats i.h{width:5px;border-radius:5px 0 0 5px}
 .rc.rest .in{background:transparent;border-style:dashed}
-.rc.ok .in{border-color:var(--ok);border-width:3px}.rc.ko .in{border-color:var(--ko);border-width:3px}
+.rc.ok .in{border-color:var(--ok)}.rc.ko .in{border-color:var(--ko)}
 .bl{position:absolute;top:0;bottom:0;border-left:2px solid var(--line)}
 .bl span{position:absolute;top:5px;left:6px;font:700 13px Karla,sans-serif;color:var(--soft);white-space:nowrap}
 .br{position:absolute;top:4px;margin-left:-30px;font:800 13px Karla,sans-serif;color:#2a7fb8;white-space:nowrap}
@@ -210,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div><dt>Coup de langue</dt><dd>Pour rejouer la même note, dis « tu » dans le bec sans arrêter de souffler.</dd></div>
       <div><dt>Aigu</dt><dd>La même note, mais plus haute : on ajoute le pouce gauche sur la clé d'octave.</dd></div>
     </dl>
-    <p class="small" style="margin-top:14px">Version : 8 déc. · 20h20. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
+    <p class="small" style="margin-top:14px">Version : 8 déc. · 20h25. Transcrit d'après « Over the rainbow – Duo Sax » (32 mesures, ♩ = 67). Les doigtés correspondent aux notes écrites pour sax alto. Le son de l'appli et le micro tiennent compte du fait qu'un alto sonne une sixte plus bas que ce qui est écrit.</p>
   </section>
 </div>
 
@@ -274,7 +274,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div>
         <label class="sw"><input type="checkbox" id="mic"><span><b>Vérifier mes notes au micro</b><small>Chaque note devient verte si elle est juste, rouge sinon. Mets des écouteurs pour que le micro n'entende que toi.</small></span></label>
         <div class="msg" id="micMsg"></div>
-        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 20h20</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
+        <p class="small" style="margin:12px 0 0">Version : <b>8 déc. · 20h25</b> <button class="btn ghost sm" id="forceUpd" style="margin-left:6px">↻ Mettre à jour</button></p>
       </div>
     </div>
   </div>
@@ -453,6 +453,7 @@ function buildRibbon(){
   vis=seq.map((e,i)=>({...e,i})).filter(e=>!e.silent);
   const W=$('rib').clientWidth;PX=Math.max(150,Math.min(210,W/3));
   let x=0;vis.forEach(e=>{e.x=x;e.w=wOf(e.b);x+=e.w});
+  const dh=Math.round(Math.min(innerHeight*.28,190,(PX/2-14)*176/70));$('track').style.setProperty('--dh',dh+'px');
   const ms=new Set(),br=BR[part];let html='';
   vis.forEach((e,k)=>{
     if(!ms.has(e.m)){ms.add(e.m);html+=`<div class="bl" style="left:${e.x}px"><span>Mesure ${e.m}</span></div>`;
